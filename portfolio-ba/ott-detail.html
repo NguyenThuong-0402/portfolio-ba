@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case study phân tích nghiệp vụ OTT Chat RealTime: người dùng, quy trình, Use Case, User Story, Sequence và Activity.">
+  <title>OTT Chat RealTime | Thanh Thương</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body class="project-page">
+  <header class="case-header">
+    <a class="brand case-brand" href="index.html#home">
+      <span class="logo">TT.</span>
+      <span><b>OTT Chat</b><small>CASE STUDY</small></span>
+    </a>
+    <nav class="detail-nav" aria-label="Mục lục case study OTT Chat">
+      <a href="#overview">Tổng quan</a>
+      <a href="#stakeholders">Người dùng</a>
+      <a href="#process">Quy trình</a>
+      <a href="#requirements">Yêu cầu</a>
+      <a href="#stories">Use Case · Story</a>
+      <a href="#models">Sequence · Activity</a>
+      <a href="#showcase">Giao diện</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="case-hero-inner">
+        <a class="detail-back" href="index.html#projects">← Quay lại dự án</a>
+        <div class="case-badges"><span>CASE STUDY</span><span>BUSINESS ANALYSIS</span></div>
+        <p class="eyebrow">DỰ ÁN 01 · GIAO TIẾP THỜI GIAN THỰC</p>
+        <h1>OTT Chat RealTime — <em>Phân tích nghiệp vụ nền tảng trò chuyện</em></h1>
+        <p class="case-intro">Case study về hành trình giao tiếp trực tuyến: quản lý tài khoản và bạn bè, nhắn tin tức thời, trò chuyện nhóm, gọi video và trợ lý AI.</p>
+        <div class="case-actions">
+          <a class="case-button" href="#overview">Khám phá case study <span>↓</span></a>
+          <a class="case-button secondary" href="#showcase">Xem giao diện dự án <span>↗</span></a>
+        </div>
+        <div class="case-tech"><span>React · TypeScript</span><span>NestJS · Prisma</span><span>PostgreSQL</span><span>Socket.IO · WebRTC</span></div>
+      </div>
+    </section>
+
+    <section id="overview" class="case-section">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">01 · PROJECT OVERVIEW</p>
+          <h2>Tổng quan dự án</h2>
+          <p>OTT Chat RealTime là nền tảng giao tiếp trực tuyến, tập trung vào việc kết nối người dùng và đồng bộ hội thoại theo thời gian thực.</p>
+        </div>
+        <div class="overview-grid">
+          <article><span>Loại dự án</span><strong>Dự án học tập</strong></article>
+          <article><span>Lĩnh vực</span><strong>Giao tiếp trực tuyến</strong></article>
+          <article><span>Nhóm người dùng</span><strong>Người dùng · Quản trị viên</strong></article>
+          <article><span>Phạm vi</span><strong>Tài khoản · Chat · Gọi video · AI</strong></article>
+        </div>
+        <div class="insight-grid">
+          <article class="insight-card"><span class="card-icon">01</span><h3>Mục tiêu nghiệp vụ</h3><p>Tạo không gian trò chuyện liền mạch, giúp người dùng nhắn tin, kết nối bạn bè và trao đổi trong nhóm.</p></article>
+          <article class="insight-card"><span class="card-icon">02</span><h3>Vai trò cá nhân</h3><p>Phân tích chức năng, mô tả luồng nghiệp vụ bằng Use Case, Sequence và Activity; xây dựng test case theo yêu cầu.</p></article>
+          <article class="insight-card"><span class="card-icon">03</span><h3>Bối cảnh</h3><p>Người dùng cần nhận tin nhắn và trạng thái hội thoại nhanh chóng, không phải tải lại trang sau mỗi thao tác.</p></article>
+          <article class="insight-card"><span class="card-icon">04</span><h3>Giá trị dự án</h3><p>Kết nối đặc tả nghiệp vụ với giao diện chat, dịch vụ thời gian thực và dữ liệu hội thoại.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stakeholders" class="case-section section-tint">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">02 · STAKEHOLDER &amp; USER ANALYSIS</p>
+          <h2>Nhóm người dùng chính</h2>
+          <p>Xác định tác nhân giúp làm rõ quyền truy cập, hành động chính và kết quả cần trả về.</p>
+        </div>
+        <div class="people-grid">
+          <article class="person-card"><span class="person-label">ACTOR 01</span><h3>Người dùng</h3><p>Thành viên đã đăng nhập, sử dụng các chức năng giao tiếp hằng ngày.</p><ul><li>Quản lý hồ sơ và danh sách bạn bè</li><li>Nhắn tin cá nhân hoặc theo nhóm</li><li>Gọi thoại, gọi video và tương tác tin nhắn</li></ul></article>
+          <article class="person-card"><span class="person-label">ACTOR 02</span><h3>Quản trị viên nhóm</h3><p>Người tạo hoặc được phân quyền quản lý không gian trò chuyện nhóm.</p><ul><li>Tạo nhóm và mời thành viên</li><li>Thay đổi vai trò hoặc thông tin nhóm</li><li>Duyệt thành viên và duy trì phạm vi trao đổi</li></ul></article>
+          <article class="person-card"><span class="person-label">ACTOR 03</span><h3>AI Chatbot</h3><p>Dịch vụ hỗ trợ người dùng tra cứu thông tin và nhận gợi ý trong hội thoại.</p><ul><li>Nhận câu hỏi từ cuộc trò chuyện</li><li>Trả lời dựa trên nội dung và ngữ cảnh được gửi</li><li>Hiển thị phản hồi trong luồng chat</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="case-section">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">03 · BUSINESS PROCESS</p>
+          <h2>Hành trình gửi tin nhắn</h2>
+          <p>Luồng chính từ lúc chọn hội thoại đến khi tin nhắn được lưu và người nhận được cập nhật.</p>
+        </div>
+        <div class="process-line">
+          <article class="process-step"><span>01</span><h3>Chọn hội thoại</h3><p>Chọn một người bạn hoặc nhóm đang tham gia.</p></article>
+          <article class="process-step"><span>02</span><h3>Soạn nội dung</h3><p>Nhập tin nhắn; đính kèm tệp nếu được hỗ trợ.</p></article>
+          <article class="process-step"><span>03</span><h3>Gửi qua kết nối</h3><p>Ứng dụng chuyển sự kiện đến dịch vụ realtime.</p></article>
+          <article class="process-step"><span>04</span><h3>Lưu hội thoại</h3><p>Hệ thống lưu nội dung và thông tin người gửi.</p></article>
+          <article class="process-step"><span>05</span><h3>Đồng bộ trạng thái</h3><p>Người nhận thấy tin mới; trạng thái được cập nhật.</p></article>
+        </div>
+        <div class="branch-grid">
+          <article><strong>Người nhận đang ngoại tuyến</strong><p>Tin nhắn vẫn được lưu để người nhận xem khi quay lại.</p></article>
+          <article><strong>Kết nối hoặc gửi tin thất bại</strong><p>Giao diện thể hiện trạng thái lỗi để người gửi có thể thử lại.</p></article>
+          <article><strong>Gửi đến nhóm</strong><p>Chỉ thành viên thuộc hội thoại mới nhận được cập nhật của nhóm.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements" class="case-section section-tint">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">04 · BUSINESS RULES &amp; REQUIREMENTS</p>
+          <h2>Yêu cầu và quy tắc nghiệp vụ</h2>
+          <p>Phạm vi được nhóm theo chức năng và chất lượng vận hành để thống nhất cách kiểm thử.</p>
+        </div>
+        <div class="requirement-grid">
+          <article class="requirement-card"><span>FUNCTIONAL REQUIREMENTS</span><h3>Chức năng chính</h3><ul><li>Tài khoản, hồ sơ và xác thực</li><li>Kết bạn, chặn bạn bè và quản lý nhóm</li><li>Nhắn tin realtime, gửi tệp và tương tác tin</li><li>Gọi thoại/video và chatbot theo ngữ cảnh</li><li>Thông báo, trạng thái gửi và đã xem</li></ul></article>
+          <article class="requirement-card"><span>NON-FUNCTIONAL REQUIREMENTS</span><h3>Yêu cầu chất lượng</h3><ul><li>Phản hồi kịp thời khi có tin nhắn mới</li><li>Bảo vệ hội thoại theo quyền thành viên</li><li>Lưu trữ lịch sử để truy xuất lại</li><li>Thông báo lỗi rõ ràng khi thao tác thất bại</li><li>Hỗ trợ giao diện sử dụng trên nhiều kích thước màn hình</li></ul></article>
+        </div>
+        <div class="rules-strip">
+          <article><b>01</b><div><strong>Xác thực phiên</strong><p>Chỉ người dùng có phiên hợp lệ mới truy cập hội thoại riêng.</p></div></article>
+          <article><b>02</b><div><strong>Quyền thành viên</strong><p>Thao tác trong nhóm tuân theo vai trò và tư cách thành viên.</p></div></article>
+          <article><b>03</b><div><strong>Lịch sử tin nhắn</strong><p>Tin nhắn được lưu trước khi hiển thị như nội dung đã gửi thành công.</p></div></article>
+          <article><b>04</b><div><strong>Quyền thiết bị</strong><p>Cuộc gọi cần được cấp quyền camera và micro trước khi bắt đầu.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories" class="case-section">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">05 · USE CASE &amp; USER STORY</p>
+          <h2>Từ nhu cầu người dùng đến chức năng</h2>
+          <p>Mỗi Use Case xác định tác nhân và luồng xử lý; User Story diễn đạt giá trị người dùng cần đạt được.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-card"><div class="story-top"><span>UC01</span><small>Tác nhân: Người dùng</small></div><h3>Đăng nhập</h3><p>Người dùng nhập thông tin xác thực; hệ thống kiểm tra tài khoản và mở phiên làm việc.</p><blockquote><b>User Story</b> Là người dùng, tôi muốn đăng nhập an toàn để tiếp tục các cuộc trò chuyện của mình.</blockquote><div class="acceptance"><b>Điều kiện chấp nhận</b><span>Thông tin hợp lệ thì mở trang chính; sai thông tin thì hiện thông báo và cho phép thử lại.</span></div></article>
+          <article class="story-card"><div class="story-top"><span>UC02</span><small>Tác nhân: Người gửi, người nhận</small></div><h3>Nhắn tin trực tiếp</h3><p>Tin nhắn được gửi qua kết nối realtime, lưu vào lịch sử và đồng bộ đến người nhận.</p><blockquote><b>User Story</b> Là người dùng, tôi muốn nhắn tin và biết trạng thái gửi/đã xem mà không cần tải lại trang.</blockquote><div class="acceptance"><b>Điều kiện chấp nhận</b><span>Tin gửi thành công xuất hiện trong hội thoại; lỗi kết nối được thể hiện để thử lại.</span></div></article>
+          <article class="story-card"><div class="story-top"><span>UC03</span><small>Tác nhân: Thành viên, quản trị viên nhóm</small></div><h3>Quản lý bạn bè và nhóm</h3><p>Gửi lời mời kết bạn, tạo nhóm, thêm thành viên và cập nhật vai trò.</p><blockquote><b>User Story</b> Là người tạo nhóm, tôi muốn quản lý thành viên để duy trì cuộc trao đổi đúng đối tượng.</blockquote><div class="acceptance"><b>Điều kiện chấp nhận</b><span>Hệ thống xác nhận thay đổi thành viên và chỉ gửi nội dung đến người trong nhóm.</span></div></article>
+          <article class="story-card"><div class="story-top"><span>UC04</span><small>Tác nhân: Người dùng, dịch vụ AI</small></div><h3>Gọi video và dùng chatbot</h3><p>Khởi tạo cuộc gọi sau khi cấp quyền thiết bị; gửi câu hỏi để nhận phản hồi chatbot.</p><blockquote><b>User Story</b> Là người dùng, tôi muốn gọi video hoặc hỏi chatbot ngay trong ứng dụng để trao đổi thuận tiện.</blockquote><div class="acceptance"><b>Điều kiện chấp nhận</b><span>Thiếu quyền camera/micro thì hướng dẫn cấp quyền; câu trả lời chatbot hiển thị trong hội thoại.</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="models" class="case-section section-tint">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">06 · SYSTEM MODELING</p>
+          <h2>Mô hình hóa bằng UML</h2>
+          <p>Sơ đồ giúp nhìn nhanh tác nhân, luồng tương tác và các nhánh xử lý quan trọng.</p>
+        </div>
+        <div class="diagram-grid">
+          <figure class="diagram-card diagram-wide"><a href="assets/document-10-image7.png" target="_blank" rel="noopener"><img src="assets/document-10-image7.png" alt="Sơ đồ Use Case tổng quát của hệ thống Royola Chat" loading="lazy"></a><figcaption><span>USE CASE DIAGRAM</span><strong>Tác nhân và chức năng nền tảng</strong><small>Người dùng, quản trị viên và AI Chatbot cùng các nhóm chức năng.</small><a class="zoom-link" href="assets/document-10-image7.png" target="_blank" rel="noopener">Mở sơ đồ kích thước đầy đủ ↗</a></figcaption></figure>
+          <figure class="diagram-card"><a href="assets/document-24-image21.png" target="_blank" rel="noopener"><img src="assets/document-24-image21.png" alt="Sơ đồ Sequence gửi tin nhắn giữa người gửi, hệ thống và người nhận" loading="lazy"></a><figcaption><span>SEQUENCE DIAGRAM</span><strong>Gửi tin nhắn</strong><small>Trao đổi giữa người dùng, giao diện chat, dịch vụ và cơ sở dữ liệu.</small><a class="zoom-link" href="assets/document-24-image21.png" target="_blank" rel="noopener">Mở sơ đồ kích thước đầy đủ ↗</a></figcaption></figure>
+          <figure class="diagram-card"><a href="assets/document-23-image20.png" target="_blank" rel="noopener"><img src="assets/document-23-image20.png" alt="Sơ đồ Activity mô tả luồng gửi tin nhắn" loading="lazy"></a><figcaption><span>ACTIVITY DIAGRAM</span><strong>Luồng gửi và nhận tin</strong><small>Thể hiện các bước gửi, lưu hội thoại và đồng bộ tới người nhận.</small><a class="zoom-link" href="assets/document-23-image20.png" target="_blank" rel="noopener">Mở sơ đồ kích thước đầy đủ ↗</a></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase" class="case-section">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">07 · PROJECT SHOWCASE</p>
+          <h2>Giao diện và kết quả dự án</h2>
+          <p>Một số màn hình giao tiếp được trích từ tài liệu dự án, gắn với các nghiệp vụ đã phân tích.</p>
+        </div>
+        <div class="showcase-grid">
+          <figure class="showcase-card"><a href="assets/document-1-image34.png" target="_blank" rel="noopener"><img src="assets/document-1-image34.png" alt="Giao diện tìm kiếm và quản lý bạn bè trong Royola Chat" loading="lazy"></a><figcaption><strong>Tìm kiếm và quản lý bạn bè</strong><span>Tra cứu liên hệ và bắt đầu kết nối.</span></figcaption></figure>
+          <figure class="showcase-card"><a href="assets/document-3-image35.png" target="_blank" rel="noopener"><img src="assets/document-3-image35.png" alt="Giao diện cuộc trò chuyện với RoyolaBot" loading="lazy"></a><figcaption><strong>Hội thoại realtime và chatbot</strong><span>Trao đổi tin nhắn và xem phản hồi ngay trong cuộc trò chuyện.</span></figcaption></figure>
+          <figure class="showcase-card"><a href="assets/document-34-image31.png" target="_blank" rel="noopener"><img src="assets/document-34-image31.png" alt="Giao diện cuộc gọi video trong Royola Chat" loading="lazy"></a><figcaption><strong>Cuộc gọi video</strong><span>Nhận cuộc gọi và điều khiển micro, camera.</span></figcaption></figure>
+        </div>
+        <div class="scope-grid">
+          <article><span>ĐÃ PHÂN TÍCH</span><strong>Tài khoản · Bạn bè · Chat cá nhân/nhóm · Gọi video · Chatbot</strong></article>
+          <article><span>KẾT QUẢ</span><strong>Use Case · User Story · Sequence · Activity · Test case</strong></article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="detail-footer">
+    <a href="index.html#projects">← Tất cả dự án</a>
+    <span>OTT Chat RealTime · Case Study Phân tích nghiệp vụ</span>
+    <a href="vpp-detail.html">Dự án tiếp theo: VPP Store →</a>
+  </footer>
+</body>
+</html>

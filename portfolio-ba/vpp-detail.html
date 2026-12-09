@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case study phân tích nghiệp vụ VPP Store: hành trình mua hàng, Use Case, User Story, Sequence, Activity và giao diện nghiệp vụ.">
+  <title>VPP Store | Thanh Thương</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="detail.css">
+</head>
+<body class="project-page">
+  <header class="case-header">
+    <a class="brand case-brand" href="index.html#home">
+      <span class="logo">TT.</span>
+      <span><b>VPP Store</b><small>CASE STUDY</small></span>
+    </a>
+    <nav class="detail-nav" aria-label="Mục lục case study VPP Store">
+      <a href="#overview">Tổng quan</a>
+      <a href="#stakeholders">Người dùng</a>
+      <a href="#process">Quy trình</a>
+      <a href="#requirements">Yêu cầu</a>
+      <a href="#stories">Use Case · Story</a>
+      <a href="#models">Sequence · Activity</a>
+      <a href="#showcase">Giao diện</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="case-hero-inner">
+        <a class="detail-back" href="index.html#projects">← Quay lại dự án</a>
+        <div class="case-badges"><span>CASE STUDY</span><span>BUSINESS ANALYSIS</span></div>
+        <p class="eyebrow">DỰ ÁN 02 · THƯƠNG MẠI ĐIỆN TỬ</p>
+        <h1>VPP Store — <em>Phân tích nghiệp vụ mua văn phòng phẩm trực tuyến</em></h1>
+        <p class="case-intro">Case study về hành trình mua hàng: tìm sản phẩm, quản lý giỏ, nhập thông tin giao nhận, áp dụng ưu đãi và đặt đơn COD/VNPay.</p>
+        <div class="case-actions">
+          <a class="case-button" href="#overview">Khám phá case study <span>↓</span></a>
+          <a class="case-button secondary" href="#showcase">Xem giao diện dự án <span>↗</span></a>
+        </div>
+        <div class="case-tech"><span>React 19 · Vite</span><span>Java 21 · Spring Boot</span><span>MariaDB</span><span>PostgreSQL · pgvector</span></div>
+      </div>
+    </section>
+
+    <section id="overview" class="case-section">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">01 · PROJECT OVERVIEW</p>
+          <h2>Tổng quan dự án</h2>
+          <p>VPP Store là website bán văn phòng phẩm trực tuyến, kết nối danh mục sản phẩm với giỏ hàng và quy trình tạo đơn.</p>
+        </div>
+        <div class="overview-grid">
+          <article><span>Loại dự án</span><strong>Dự án học tập</strong></article>
+          <article><span>Lĩnh vực</span><strong>Thương mại điện tử</strong></article>
+          <article><span>Nhóm người dùng</span><strong>Khách · Khách hàng · Admin</strong></article>
+          <article><span>Phạm vi</span><strong>Sản phẩm · Giỏ hàng · Đặt đơn</strong></article>
+        </div>
+        <div class="insight-grid">
+          <article class="insight-card"><span class="card-icon">01</span><h3>Mục tiêu nghiệp vụ</h3><p>Giúp khách hàng tìm văn phòng phẩm, kiểm tra giá và tồn kho, sau đó hoàn tất đặt hàng thuận tiện.</p></article>
+          <article class="insight-card"><span class="card-icon">02</span><h3>Vai trò cá nhân</h3><p>Phân tích quy trình mua hàng, viết User Story và tiêu chí chấp nhận; kiểm thử API bằng Postman, đối chiếu dữ liệu bằng SQL.</p></article>
+          <article class="insight-card"><span class="card-icon">03</span><h3>Bối cảnh</h3><p>Giỏ hàng cần cập nhật số lượng và tổng tiền nhất quán trước khi khách xác nhận thông tin giao hàng.</p></article>
+          <article class="insight-card"><span class="card-icon">04</span><h3>Giá trị dự án</h3><p>Liên kết trải nghiệm mua hàng với quy tắc tồn kho, giá bán, mã giảm giá và trạng thái thanh toán.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stakeholders" class="case-section section-tint">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">02 · STAKEHOLDER &amp; USER ANALYSIS</p>
+          <h2>Ba nhóm người dùng chính</h2>
+          <p>Phân biệt khách vãng lai, khách hàng và quản trị viên để đặc tả đúng quyền trong từng bước mua hàng.</p>
+        </div>
+        <div class="people-grid">
+          <article class="person-card"><span class="person-label">ACTOR 01</span><h3>Khách vãng lai</h3><p>Người truy cập chưa đăng nhập, đang tìm hiểu sản phẩm.</p><ul><li>Duyệt, tìm kiếm và xem chi tiết</li><li>Thêm sản phẩm vào giỏ phiên</li><li>Đăng nhập trước khi đặt hàng</li></ul></article>
+          <article class="person-card"><span class="person-label">ACTOR 02</span><h3>Khách hàng</h3><p>Người dùng đã đăng nhập, thực hiện và theo dõi giao dịch.</p><ul><li>Quản lý giỏ và thông tin nhận hàng</li><li>Đặt đơn COD hoặc VNPay</li><li>Theo dõi trạng thái đơn hàng</li></ul></article>
+          <article class="person-card"><span class="person-label">ACTOR 03</span><h3>Quản trị viên</h3><p>Người quản lý danh mục và hoạt động của cửa hàng.</p><ul><li>Quản lý sản phẩm và tồn kho</li><li>Cập nhật trạng thái đơn hàng</li><li>Quản lý khuyến mãi và dữ liệu liên quan</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="case-section">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">03 · BUSINESS PROCESS</p>
+          <h2>Hành trình mua hàng</h2>
+          <p>Quy trình làm rõ các điểm kiểm tra quan trọng trước khi hệ thống tạo đơn và chuyển sang thanh toán.</p>
+        </div>
+        <div class="process-line">
+          <article class="process-step"><span>01</span><h3>Tìm sản phẩm</h3><p>Duyệt danh mục, tìm kiếm và xem thông tin sản phẩm.</p></article>
+          <article class="process-step"><span>02</span><h3>Cập nhật giỏ</h3><p>Thêm/xóa mặt hàng, điều chỉnh số lượng.</p></article>
+          <article class="process-step"><span>03</span><h3>Đăng nhập</h3><p>Hợp nhất giỏ phiên với giỏ tài khoản nếu cần.</p></article>
+          <article class="process-step"><span>04</span><h3>Xác nhận đơn</h3><p>Nhập người nhận, địa chỉ và phương thức thanh toán.</p></article>
+          <article class="process-step"><span>05</span><h3>Tạo đơn &amp; thanh toán</h3><p>Kiểm tra giá/tồn kho, tạo đơn rồi xử lý COD/VNPay.</p></article>
+        </div>
+        <div class="branch-grid">
+          <article><strong>Giỏ trống hoặc tồn kho không đủ</strong><p>Thông báo để khách cập nhật giỏ; không tạo đơn khi dữ liệu chưa hợp lệ.</p></article>
+          <article><strong>Mã giảm giá không đạt điều kiện</strong><p>Giải thích lý do không áp dụng và giữ nguyên tổng tiền hợp lệ.</p></article>
+          <article><strong>VNPay chưa hoàn tất</strong><p>Đơn giữ trạng thái chưa thanh toán để xử lý theo kết quả giao dịch.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements" class="case-section section-tint">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">04 · BUSINESS RULES &amp; REQUIREMENTS</p>
+          <h2>Yêu cầu và quy tắc nghiệp vụ</h2>
+          <p>Đặc tả tập trung vào tính nhất quán của giá, số lượng, tồn kho và quyền đặt hàng.</p>
+        </div>
+        <div class="requirement-grid">
+          <article class="requirement-card"><span>FUNCTIONAL REQUIREMENTS</span><h3>Chức năng chính</h3><ul><li>Duyệt, tìm kiếm và xem chi tiết sản phẩm</li><li>Thêm/xóa sản phẩm, cập nhật số lượng trong giỏ</li><li>Nhập thông tin nhận hàng và chọn phương thức thanh toán</li><li>Áp dụng mã giảm giá theo điều kiện</li><li>Tạo và theo dõi đơn; quản lý sản phẩm ở vai trò Admin</li></ul></article>
+          <article class="requirement-card"><span>NON-FUNCTIONAL REQUIREMENTS</span><h3>Yêu cầu chất lượng</h3><ul><li>Hiển thị rõ đơn giá, số lượng và tổng tiền</li><li>Kiểm tra dữ liệu hợp lệ ở phía máy chủ</li><li>Bảo toàn quan hệ đơn hàng và chi tiết sản phẩm</li><li>Phản hồi lỗi tồn kho/thanh toán dễ hiểu</li><li>Kiểm soát quyền theo loại tài khoản</li></ul></article>
+        </div>
+        <div class="rules-strip">
+          <article><b>01</b><div><strong>Số lượng hợp lệ</strong><p>Số lượng đặt phải từ 1 đến tồn kho; nhập 0 được hiểu là xóa khỏi giỏ.</p></div></article>
+          <article><b>02</b><div><strong>Giá tại thời điểm đặt</strong><p>Máy chủ lấy giá hiện hành và tính lại tổng tiền trước khi tạo đơn.</p></div></article>
+          <article><b>03</b><div><strong>Điều kiện tạo đơn</strong><p>Cần có giỏ hợp lệ, thông tin nhận hàng và trạng thái tồn kho phù hợp.</p></div></article>
+          <article><b>04</b><div><strong>Trạng thái thanh toán</strong><p>Trạng thái đơn và trạng thái thanh toán được theo dõi riêng; VNPay có thể cần thử lại.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stories" class="case-section">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">05 · USE CASE &amp; USER STORY</p>
+          <h2>Đặc tả chức năng mua hàng</h2>
+          <p>Use Case mô tả luồng chính và ngoại lệ; User Story gắn chức năng với mục tiêu cụ thể của từng tác nhân.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-card"><div class="story-top"><span>UC005</span><small>Tác nhân: Khách vãng lai, khách hàng</small></div><h3>Quản lý giỏ hàng</h3><p>Thêm/xóa sản phẩm hoặc đổi số lượng; hệ thống kiểm tra tồn kho và tính lại tổng.</p><blockquote><b>User Story</b> Là khách hàng, tôi muốn cập nhật giỏ và xem tổng tiền trước khi đặt mua.</blockquote><div class="acceptance"><b>Điều kiện chấp nhận</b><span>Giỏ thể hiện đúng số lượng/đơn giá; số lượng ngoài tồn kho bị từ chối; nhập 0 sẽ xóa mặt hàng.</span></div></article>
+          <article class="story-card"><div class="story-top"><span>UC007</span><small>Tác nhân: Khách hàng</small></div><h3>Thanh toán và tạo đơn hàng</h3><p>Nhập người nhận, chọn COD/VNPay, áp mã nếu có; máy chủ kiểm tra lại giá và tồn kho.</p><blockquote><b>User Story</b> Là khách hàng, tôi muốn xác nhận đơn với tổng tiền chính xác để nhận hàng theo địa chỉ đã cung cấp.</blockquote><div class="acceptance"><b>Điều kiện chấp nhận</b><span>Đơn chỉ được tạo khi dữ liệu hợp lệ; kết quả thanh toán được cập nhật theo phản hồi của cổng.</span></div></article>
+          <article class="story-card"><div class="story-top"><span>UC002</span><small>Tác nhân: Khách vãng lai</small></div><h3>Đăng nhập và hợp nhất giỏ</h3><p>Sau đăng nhập, hệ thống tải giỏ tài khoản và gộp mặt hàng trong giỏ phiên.</p><blockquote><b>User Story</b> Là khách đã đăng nhập, tôi muốn giữ lại mặt hàng đã chọn trước đó khi chuyển sang tài khoản.</blockquote><div class="acceptance"><b>Điều kiện chấp nhận</b><span>Giỏ hiển thị các mặt hàng đã hợp nhất và số lượng không vượt quá tồn kho.</span></div></article>
+          <article class="story-card"><div class="story-top"><span>UC010</span><small>Tác nhân: Quản trị viên</small></div><h3>Quản lý sản phẩm</h3><p>Xem danh sách, thêm/cập nhật/ẩn sản phẩm và cập nhật tồn kho.</p><blockquote><b>User Story</b> Là quản trị viên, tôi muốn cập nhật trạng thái sản phẩm để danh mục luôn phản ánh hàng đang kinh doanh.</blockquote><div class="acceptance"><b>Điều kiện chấp nhận</b><span>Sản phẩm đã có trong đơn được ẩn thay vì xóa khỏi dữ liệu lịch sử.</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="models" class="case-section section-tint">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">06 · SYSTEM MODELING</p>
+          <h2>Mô hình hóa quy trình</h2>
+          <p>Use Case thể hiện phạm vi tác nhân; Sequence mô tả trao đổi xử lý; Activity làm rõ nhánh quyết định trong đặt hàng.</p>
+        </div>
+        <div class="diagram-grid">
+          <figure class="diagram-card"><a href="assets/document-49-image2.png" target="_blank" rel="noopener"><img src="assets/document-49-image2.png" alt="Sơ đồ Use Case của website bán văn phòng phẩm" loading="lazy"></a><figcaption><span>USE CASE DIAGRAM</span><strong>Tác nhân và phạm vi chức năng</strong><small>Khách vãng lai, khách hàng và quản trị viên.</small><a class="zoom-link" href="assets/document-49-image2.png" target="_blank" rel="noopener">Mở sơ đồ kích thước đầy đủ ↗</a></figcaption></figure>
+          <figure class="diagram-card"><a href="assets/document-38-image8.png" target="_blank" rel="noopener"><img src="assets/document-38-image8.png" alt="Sơ đồ Sequence cho quy trình thanh toán và tạo đơn hàng" loading="lazy"></a><figcaption><span>SEQUENCE DIAGRAM</span><strong>Thanh toán và tạo đơn</strong><small>Kiểm tra giỏ, giá, tồn kho, COD/VNPay và kết quả giao dịch.</small><a class="zoom-link" href="assets/document-38-image8.png" target="_blank" rel="noopener">Mở sơ đồ kích thước đầy đủ ↗</a></figcaption></figure>
+          <article class="diagram-card activity-card"><div class="activity-heading"><span>ACTIVITY DIAGRAM</span><strong>Luồng nghiệp vụ đặt hàng</strong><small>Từ giỏ hàng đến kết quả thanh toán, có nhánh kiểm tra dữ liệu.</small></div>
+            <div class="activity-board" aria-label="Sơ đồ hoạt động đặt hàng">
+              <div class="activity-node"><b>01</b><span>Xem sản phẩm<br>Thêm vào giỏ</span></div><i class="activity-link">↓</i>
+              <div class="activity-node"><b>02</b><span>Kiểm tra số lượng<br>và tồn kho</span></div>
+              <div class="activity-branches"><article><strong>Không hợp lệ</strong><span>Báo lỗi, cập nhật giỏ</span></article><article><strong>Hợp lệ</strong><span>Tiếp tục đặt hàng</span></article></div>
+              <i class="activity-link">↓</i>
+              <div class="activity-node"><b>03</b><span>Nhập thông tin nhận hàng<br>Chọn COD / VNPay</span></div><i class="activity-link">↓</i>
+              <div class="activity-node"><b>04</b><span>Tính lại giá<br>Tạo đơn hàng</span></div>
+              <div class="activity-branches"><article><strong>COD</strong><span>Đơn chờ xử lý</span></article><article><strong>VNPay</strong><span>Cập nhật theo kết quả giao dịch</span></article></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase" class="case-section">
+      <div class="case-container">
+        <div class="section-heading">
+          <p class="eyebrow">07 · PROJECT SHOWCASE</p>
+          <h2>Giao diện nghiệp vụ</h2>
+          <p>Ảnh chụp từ ứng dụng VPP Store, gắn trực tiếp với các nghiệp vụ giỏ hàng và thanh toán đã phân tích.</p>
+        </div>
+        <div class="showcase-grid two-screens">
+          <figure class="showcase-card"><a href="assets/vpp-store-cart.png" target="_blank" rel="noopener"><img src="assets/vpp-store-cart.png" alt="Màn hình giỏ hàng với sản phẩm, số lượng và tổng tiền" loading="lazy"></a><figcaption><strong>Giỏ hàng</strong><span>Danh sách sản phẩm, cập nhật số lượng và tóm tắt đơn.</span></figcaption></figure>
+          <figure class="showcase-card"><a href="assets/vpp-store-checkout.png" target="_blank" rel="noopener"><img src="assets/vpp-store-checkout.png" alt="Màn hình nhập thông tin giao hàng và chọn phương thức thanh toán" loading="lazy"></a><figcaption><strong>Thanh toán</strong><span>Thông tin nhận hàng, COD/VNPay, mã giảm giá và xác nhận đơn.</span></figcaption></figure>
+        </div>
+        <div class="scope-grid">
+          <article><span>ĐÃ PHÂN TÍCH</span><strong>Giỏ hàng · Đặt mua · Mã giảm giá · COD/VNPay · Quản lý sản phẩm</strong></article>
+          <article><span>KẾT QUẢ</span><strong>User Story · Quy tắc nghiệp vụ · Sequence · Activity · Test case</strong></article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="detail-footer">
+    <a href="index.html#projects">← Tất cả dự án</a>
+    <span>VPP Store · Case Study Phân tích nghiệp vụ</span>
+    <a href="ott-detail.html">Dự án trước: OTT Chat RealTime →</a>
+  </footer>
+</body>
+</html>
